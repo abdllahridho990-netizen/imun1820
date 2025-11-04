@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Profil Interaktif</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Lucide Icons untuk ikon yang cantik -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Mengatur font default Inter */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        :root { font-family: 'Inter', sans-serif; }
+        
+        /* Transisi untuk mode gelap/terang */
+        .transition-colors-all {
+            transition-property: background-color, color, border-color, box-shadow;
+            transition-duration: 300ms;
+            transition-timing-function: ease-in-out;
+        }
+
+        /* Mengatur warna utama Tailwind */
+        :root {
+            --primary-color: #3b82f6; /* blue-500 */
+        }
+        .text-primary { color: var(--primary-color); }
+        .bg-primary { background-color: var(--primary-color); }
+        .hover\:bg-primary-dark:hover { background-color: #2563eb; } /* blue-600 */
+    </style>
+</head>
+
+<body class="transition-colors-all bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen p-4 sm:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto">
+
+        <!-- Header dan Tombol Mode Gelap/Terang -->
+        <header class="flex justify-end mb-6">
+            <button id="themeToggle" class="p-2 rounded-full transition-colors-all bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 shadow-lg">
+                <i data-lucide="sun" id="sun-icon" class="w-6 h-6 text-yellow-500 hidden"></i>
+                <i data-lucide="moon" id="moon-icon" class="w-6 h-6 text-gray-400 hidden"></i>
+            </button>
+        </header>
+
+        <!-- Kartu Profil Utama -->
+        <div class="transition-colors-all bg-white dark:bg-gray-800 rounded-2xl shadow-xl overflow-hidden p-6 sm:p-10 border border-gray-100 dark:border-gray-700">
+            
+            <!-- Bagian Atas: Info Dasar -->
+            <div class="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-8 pb-8 border-b border-gray-200 dark:border-gray-700">
+                
+                <!-- Foto Profil (Placeholder) -->
+                <div class="flex-shrink-0">
+                    <!-- Placeholder untuk wanita berhijab dengan inisial IAS -->
+                    <img 
+                        src="https://placehold.co/120x120/1e40af/ffffff?text=IAS" 
+                        alt="Foto Profil Intan Akbar Siregar" 
+                        class="w-32 h-32 rounded-full object-cover ring-4 ring-primary shadow-lg"
+                        onerror="this.onerror=null; this.src='https://placehold.co/120x120/1e40af/ffffff?text=IAS';"
+                    >
+                </div>
+
+                <!-- Detail Nama dan Jabatan -->
+                <div class="text-center sm:text-left">
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-primary mb-1">Intan Akbar Siregar</h1>
+                    <!-- Judul pekerjaan disesuaikan menjadi aspiratif dan usia-sesuai -->
+                    <p class="text-xl sm:text-2xl font-light text-gray-600 dark:text-gray-300 mb-3">Pelajar Berprestasi & Calon Dokter Spesialis Anak</p>
+                    
+                    <!-- Tombol Aksi -->
+                    <div class="flex justify-center sm:justify-start space-x-4 mt-3">
+                        <a href="mailto:intan.akbar.siregar@email.com" class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-dark shadow-md transition-all">
+                            <i data-lucide="mail" class="w-4 h-4 mr-2"></i>
+                            Kirim Email
+                        </a>
+                        <a href="#cv" class="inline-flex items-center px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm font-medium rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 shadow-md transition-all">
+                            <i data-lucide="download" class="w-4 h-4 mr-2"></i>
+                            Unduh Portofolio
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bagian Interaktif: Tab Navigasi -->
+            <div class="mt-8">
+                <!-- Navigasi Tab -->
+                <div class="flex border-b border-gray-200 dark:border-gray-700 space-x-4 overflow-x-auto whitespace-nowrap">
+                    <button 
+                        data-tab="about" 
+                        class="tab-btn pb-3 px-3 font-semibold text-gray-500 dark:text-gray-400 border-b-2 border-transparent hover:text-primary hover:border-primary transition-all duration-200 active-tab"
+                    >
+                        <i data-lucide="user" class="w-5 h-5 inline mr-1 -mt-1"></i> Tentang Saya
+                    </button>
+                    <button 
+                        data-tab="skills" 
+                        class="tab-btn pb-3 px-3 font-semibold text-gray-500 dark:text-gray-400 border-b-2 border-transparent hover:text-primary hover:border-primary transition-all duration-200"
+                    >
+                        <i data-lucide="zap" class="w-5 h-5 inline mr-1 -mt-1"></i> Prestasi & Keahlian
+                    </button>
+                    <button 
+                        data-tab="contact" 
+                        class="tab-btn pb-3 px-3 font-semibold text-gray-500 dark:text-gray-400 border-b-2 border-transparent hover:text-primary hover:border-primary transition-all duration-200"
+                    >
+                        <i data-lucide="send" class="w-5 h-5 inline mr-1 -mt-1"></i> Hubungi Saya
+                    </button>
+                </div>
+
+                <!-- Konten Tab Dinamis -->
+                <div id="tab-content" class="mt-6">
+                    <!-- Konten akan dimuat di sini oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Footer Sederhana -->
+            <footer class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700 text-center text-sm text-gray-500 dark:text-gray-400">
+                &copy; 2025 Intan Akbar Siregar. Dibuat dengan semangat dan kode.
+            </footer>
+
+        </div>
+
+        <!-- Pesan Notifikasi (Custom Alert) -->
+        <div id="notification" class="fixed bottom-5 right-5 z-50 p-4 bg-primary text-white rounded-lg shadow-xl hidden transition-all duration-300 transform translate-y-full opacity-0">
+            <p id="notification-text"></p>
+        </div>
+
+    </div>
+
+    <script>
+        // Inisialisasi Lucide Icons
+        lucide.createIcons();
+
+        // ------------------------------------------------------------------
+        // Bagian 1: Logika Mode Gelap/Terang (Dark Mode Toggle)
+        // ------------------------------------------------------------------
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sun-icon');
+        const moonIcon = document.getElementById('moon-icon');
+
+        // Fungsi untuk menerapkan tema
+        function applyTheme(isDark) {
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        // Memeriksa preferensi tema saat memuat
+        function initializeTheme() {
+            const storedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            // Jika preferensi tersimpan ada, gunakan itu
+            if (storedTheme) {
+                applyTheme(storedTheme === 'dark');
+            } 
+            // Jika tidak ada, gunakan preferensi sistem
+            else {
+                applyTheme(prefersDark);
+            }
+        }
+
+        // Event listener untuk tombol toggle
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            applyTheme(!isDark);
+        });
+
+        // Panggil inisialisasi tema
+        initializeTheme();
+
+        // ------------------------------------------------------------------
+        // Bagian 2: Logika Navigasi Tab Interaktif
+        // ------------------------------------------------------------------
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContent = document.getElementById('tab-content');
+        
+        // Data untuk setiap tab
+        const tabData = {
+            about: {
+                title: 'Tentang Saya',
+                html: `
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Biografi Singkat</h2>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+                        Halo! Nama saya Intan, seorang pelajar yang bersemangat dalam bidang sains dan kemanusiaan. Cita-cita saya adalah menjadi **Dokter Spesialis Anak** untuk membantu meningkatkan kesehatan anak-anak di Indonesia.
+                    </p>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Saat ini saya fokus pada mata pelajaran Biologi dan Kimia, sambil aktif di kegiatan klub sains dan organisasi kepemudaan. Saya percaya bahwa pendidikan dan empati adalah dasar untuk mencapai impian besar.
+                    </p>
+                    <div class="mt-6 p-4 bg-gray-100 dark:bg-gray-700 rounded-lg">
+                        <p class="font-semibold flex items-center"><i data-lucide="quote" class="w-5 h-5 mr-2 text-primary"></i> Motto:</p>
+                        <p class="italic text-gray-600 dark:text-gray-300">"Setiap hari adalah langkah kecil menuju impian besar untuk menyelamatkan kehidupan."</p>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-xl font-semibold mb-2">Informasi Tambahan</h3>
+                        <p class="text-gray-600 dark:text-gray-300"><strong>Tanggal Lahir (Target Impian):</strong> 20 September 2010</p>
+                        <p class="text-gray-600 dark:text-gray-300"><strong>Pendidikan:</strong> Sedang menempuh pendidikan di tingkat sekolah menengah.</p>
+                    </div>
+                `
+            },
+            skills: {
+                title: 'Prestasi & Keahlian',
+                html: `
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Keahlian Akademik & Organisasi</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Kolom Keahlian Akademik -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 border-b pb-1 border-gray-200 dark:border-gray-700">Akademik & Sains</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="skill-badge bg-green-100 text-green-800 dark:bg-green-700 dark:text-green-100">Biologi Sel</span>
+                                <span class="skill-badge bg-blue-100 text-blue-800 dark:bg-blue-700 dark:text-blue-100">Kimia Dasar</span>
+                                <span class="skill-badge bg-yellow-100 text-yellow-800 dark:bg-yellow-700 dark:text-yellow-100">Penelitian Ilmiah</span>
+                                <span class="skill-badge bg-red-100 text-red-800 dark:bg-red-700 dark:text-red-100">Klub Sains Sekolah</span>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Keahlian Soft Skills -->
+                        <div>
+                            <h3 class="text-xl font-semibold mb-3 border-b pb-1 border-gray-200 dark:border-gray-700">Keterampilan Pribadi</h3>
+                            <div class="flex flex-wrap gap-3">
+                                <span class="skill-badge bg-purple-100 text-purple-800 dark:bg-purple-700 dark:text-purple-100">Kepemimpinan</span>
+                                <span class="skill-badge bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-100">Kerja Tim</span>
+                                <span class="skill-badge bg-orange-100 text-orange-800 dark:bg-orange-700 dark:text-orange-100">Komunikasi Efektif</span>
+                                <span class="skill-badge bg-pink-100 text-pink-800 dark:bg-pink-700 dark:text-pink-100">Organisasi Acara</span>
+                            </div>
+                        </div>
+                    </div>
+                    <style>
+                        .skill-badge {
+                            @apply inline-block px-3 py-1 text-sm font-medium rounded-full shadow-sm transition-all;
+                        }
+                    </style>
+                `
+            },
+            contact: {
+                title: 'Hubungi Saya',
+                html: `
+                    <h2 class="text-2xl font-bold mb-4 text-primary">Informasi Kontak</h2>
+                    <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-6">
+                        Saya senang menerima pesan terkait studi, kolaborasi proyek sekolah, atau kesempatan magang/relawan di bidang kesehatan. Mari berdiskusi!
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center p-4 bg-gray-100 dark:bg-gray-700 rounded-xl shadow-md">
+                            <i data-lucide="mail" class="w-6 h-6 mr-4 text-primary"></i>
+                            <div>
+                                <p class="font-semibold">Email:</p>
+                                <a href="mailto:intan.akbar.siregar@email.com" class="text-primary hover:underline" onclick="showNotification('Email telah disalin!', event)">intan.akbar.siregar@email.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-gray-100 dark:bg-gray-700 rounded-xl shadow-md">
+                            <i data-lucide="phone" class="w-6 h-6 mr-4 text-primary"></i>
+                            <div>
+                                <p class="font-semibold">Telepon:</p>
+                                <a href="tel:+628123456789" class="text-primary hover:underline" onclick="showNotification('Nomor telepon disalin!', event)">+62 812 3456 789</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-gray-100 dark:bg-gray-700 rounded-xl shadow-md">
+                            <i data-lucide="linkedin" class="w-6 h-6 mr-4 text-primary"></i>
+                            <div>
+                                <p class="font-semibold">LinkedIn:</p>
+                                <a href="https://linkedin.com/in/intanakbarsiregar" target="_blank" class="text-primary hover:underline">linkedin.com/in/intanakbarsiregar</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center p-4 bg-gray-100 dark:bg-gray-700 rounded-xl shadow-md">
+                            <i data-lucide="github" class="w-6 h-6 mr-4 text-primary"></i>
+                            <div>
+                                <p class="font-semibold">GitHub:</p>
+                                <a href="https://github.com/intanakbarsiregar" target="_blank" class="text-primary hover:underline">github.com/intanakbarsiregar</a>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Fungsi untuk merender konten tab
+        function renderTab(tabName) {
+            const data = tabData[tabName];
+            if (!data) return;
+
+            // Tambahkan animasi transisi untuk konten
+            tabContent.innerHTML = `<div class="animate-fadeIn">${data.html}</div>`;
+            
+            // Re-inisialisasi ikon Lucide di konten baru
+            lucide.createIcons();
+
+            // Atur tombol yang aktif
+            tabButtons.forEach(btn => {
+                btn.classList.remove('active-tab', 'text-primary', 'border-primary');
+                btn.classList.add('text-gray-500', 'dark:text-gray-400', 'border-transparent');
+                
+                if (btn.getAttribute('data-tab') === tabName) {
+                    btn.classList.add('active-tab', 'text-primary', 'border-primary');
+                    btn.classList.remove('text-gray-500', 'dark:text-gray-400', 'border-transparent');
+                }
+            });
+        }
+
+        // Event listener untuk tombol tab
+        tabButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                const tabName = e.currentTarget.getAttribute('data-tab');
+                renderTab(tabName);
+            });
+        });
+
+        // ------------------------------------------------------------------
+        // Bagian 3: Logika Kustom Notifikasi (Pengganti Alert)
+        // ------------------------------------------------------------------
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notification-text');
+
+        function showNotification(message, event) {
+            // Menghentikan aksi default (misalnya navigasi link)
+            if (event) event.preventDefault();
+            
+            // Menyalin teks ke clipboard (diperbarui dengan nama baru)
+            let textToCopy;
+            if (message.includes('Email')) {
+                textToCopy = 'intan.akbar.siregar@email.com';
+            } else if (message.includes('Nomor telepon')) {
+                textToCopy = '+62 812 3456 789';
+            } else {
+                textToCopy = 'Teks disalin.';
+            }
+
+            copyToClipboard(textToCopy);
+
+            // Menampilkan notifikasi
+            notificationText.textContent = message;
+            notification.classList.remove('hidden', 'translate-y-full', 'opacity-0');
+            notification.classList.add('translate-y-0', 'opacity-100');
+            
+            // Menghilangkan notifikasi setelah 3 detik
+            setTimeout(() => {
+                notification.classList.remove('translate-y-0', 'opacity-100');
+                notification.classList.add('translate-y-full', 'opacity-0');
+                setTimeout(() => {
+                    notification.classList.add('hidden');
+                }, 300); // Tunggu sampai transisi selesai
+            }, 3000);
+        }
+
+        // Fungsi Salin ke Clipboard (Menggunakan execCommand sebagai fallback)
+        function copyToClipboard(text) {
+            try {
+                // Buat elemen textarea sementara
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                
+                // Eksekusi perintah salin
+                document.execCommand('copy');
+                
+                document.body.removeChild(tempInput);
+                return true;
+            } catch (err) {
+                console.error('Gagal menyalin:', err);
+                return false;
+            }
+        }
+        
+        // ------------------------------------------------------------------
+        // Bagian 4: Inisialisasi Aplikasi
+        // ------------------------------------------------------------------
+        // Merender tab pertama saat halaman dimuat
+        window.onload = function() {
+            // Memastikan Lucide icons sudah diinisialisasi
+            lucide.createIcons(); 
+            // Render tab default
+            renderTab('about');
+        };
+    </script>
+</body>
+</html>
